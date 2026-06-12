@@ -1,0 +1,8 @@
+- Feature Name: Manage Users Dashboard
+- Purpose: Provide Admins a premium, SaaS-style interface to view, filter, and manage system users, including inline role assignments, record creation, updates, and deletion.
+- UI Impact: Features a "Manage Users" tab, a data table with avatars, user details, and Action buttons (Edit/Delete). Includes a slide/fade-in modal for "Add/Edit User" and a confirmation modal for "Delete User".
+- Data Flow (Airtable / n8n / Firebase): Fully connected to Airtable (`VITE_AIRTABLE_USERS_TABLE_ID`). CRUD operations are pushed directly into the Airtable table immediately. Fallbacks to mock state if Airtable table is uninitialized or missing.
+- Security Considerations: Exclusively accessible to Admin users. Duplicate email validation included in the Add/Edit logic.
+- User Role Impact (Admin/User): Admins can directly modify user roles (Simple User, Claim Operator, Master Admin), which synchronously updates their permission scopes. Normal users cannot access this module.
+- Dependencies: `lucide-react`, `react-hook-form` (for scalable modal form logic).
+- Notes: Design pattern remains aligned with Stripe and Linear aesthetics with smooth blur-backed pop-up modals.
